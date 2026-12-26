@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Plus+Jakarta+Sans:wght@400;500&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}html,body{background:transparent}
+#s{--bg:#F8F0DB;position:relative;width:1280px;height:640px;overflow:hidden;border-radius:28px;background:var(--bg);isolation:isolate;font-family:'Plus Jakarta Sans'}
+#v{position:absolute;left:0;top:-70px;width:1280px;height:720px;filter:sepia(.3) hue-rotate(-14deg) saturate(.8) brightness(1.14)}
+.perched #v{left:190px;top:-62px;-webkit-mask-image:linear-gradient(90deg,transparent 10%,#000 33%)}
+.word{position:absolute;z-index:1;top:22px;left:0;right:0;text-align:center;font:400 300px/.9 'Cormorant Garamond';letter-spacing:-.02em;color:#DDD5BD;mix-blend-mode:darken;-webkit-mask-image:linear-gradient(180deg,#000 38%,rgba(0,0,0,.35) 66%,transparent 90%)}
+.word em{font-weight:300}
+.copy{position:absolute;z-index:3;left:64px;bottom:62px;width:520px;color:#2A1C17}
+.eye{font:400 17px 'Space Mono';letter-spacing:.13em;color:#765342;margin-bottom:20px}
+h1{font:400 78px/.95 'Cormorant Garamond';letter-spacing:-.015em}h1 em{color:#765342}
+.lede{margin-top:22px;font-size:21px;line-height:1.5;color:#4A3027;width:440px}
+.m #s{width:720px;height:900px;border-radius:32px}
+.m #v,.m .perched #v{left:-190px;top:0;width:1067px;height:600px;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent)}
+.m .word{font-size:250px;top:30px}
+.m .copy{left:48px;right:48px;bottom:50px;width:auto}.m h1{font-size:88px}.m .eye{font-size:23px;letter-spacing:.08em}.m .lede{font-size:29px;width:auto}
+</style>
+<div id="s"><video id="v" muted crossorigin="anonymous" preload="auto" src="https://thinkingods.com/demos/kingfisher-hero/hero.mp4"></video>
+<div class="word">Hil<em>kia</em></div>
+<div class="copy"><p class="eye r">Software developer, Arusha</p><h1 class="r">Hilkia Emanuel <em>Mafie</em></h1><p class="lede r">Software that lands with precision.</p></div></div>
+<script>
+if(location.hash=='#m')document.documentElement.classList.add('m');
+const ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
+window.show=t=>new Promise(r=>{
+  s.className=t>=CUT?'perched':'';
+  document.querySelectorAll('.r').forEach((e,i)=>{const k=ease((t-4.55-i*.14)/.8);e.style.cssText=`opacity:${k};transform:translateY(${18*(1-k)}px);filter:blur(${6*(1-k)}px)`});
+  v.onseeked=()=>requestAnimationFrame(()=>requestAnimationFrame(r));v.currentTime=t+.001});
+let CUT=4;window.setCut=c=>CUT=c;
+</script>
